@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Öğrenci & Öğretmen Hesaplama Uygulaması</title>
+<style>
+    body {
+        background:#1c1c1c;
+        font-family:Arial;
+        color:white;
+        display:flex;
+        justify-content:center;
+        padding-top:20px;
+    }
+    .container {
+        width:400px;
+        background:#2a2a2a;
+        padding:20px;
+        border-radius:10px;
+    }
+    h2 { text-align:center; }
+    input, button, select {
+        width:100%;
+        padding:10px;
+        margin-top:10px;
+        border-radius:8px;
+        border:none;
+    }
+    button { background:#4caf50; color:white; cursor:pointer; font-weight:bold; }
+    button:hover { background:#45a049; }
+    .result {
+        background:#333;
+        padding:10px;
+        border-radius:8px;
+        margin-top:10px;
+        font-size:18px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📘 Mini Hesaplama Uygulaması</h2>
+
+    <!-- 4 İşlem -->
+    <h3>➕ 4 İşlem</h3>
+    <input id="calc" placeholder="Örn: 12+5*2" />
+    <button onclick="hesapla()">Hesapla</button>
+
+    <!-- Yüzde -->
+    <h3>📊 Yüzde Hesaplama</h3>
+    <input id="yuzdeDeger" placeholder="Değer (örn: 45)" />
+    <input id="yuzdeToplam" placeholder="Toplam (örn: 60)" />
+    <button onclick="yuzdeHesapla()">Yüzdeyi Hesapla</button>
+
+    <!-- Ortalama -->
+    <h3>📈 Ortalama</h3>
+    <input id="ortalamaListe" placeholder="Sayıları virgülle ayır: 80,70,100" />
+    <button onclick="ortalama()">Ortalama Hesapla</button>
+
+    <!-- Ağırlıklı Ortalama -->
+    <h3>⚖ Ağırlıklı Ortalama</h3>
+    <input id="agirlik" placeholder="Örn: 80:0.4,90:0.6" />
+    <button onclick="agirlikli()">Ağırlıklı Ortalama</button>
+
+    <!-- Harf Notu -->
+    <h3>🎓 Harf Notu</h3>
+    <input id="puan" placeholder="Puan (0-100)" />
+    <button onclick="harfNotu()">Harf Notu Hesapla</button>
+
+    <div class="result" id="sonuc">Sonuç burada görünecek</div>
+</div>
+
+<script>
+// 4 işlem
+function hesapla() {
+    try {
+        let sonuc = Function('"use strict";return (' + document.getElementById("calc").value + ')')();
+        yaz("Sonuç: " + sonuc);
+    } catch {
+        yaz("Hata: Geçersiz ifade");
+    }
+}
+
+// Yüzde
+function yuzdeHesapla() {
+    let a = Number(document.getElementById("yuzdeDeger").value);
+    let b = Number(document.getElementById("yuzdeToplam").value);
+    if (b === 0) return yaz("Toplam 0 olamaz");
+
+    let p = (a / b) * 100;
+    yaz("Yüzde: %" + p.toFixed(2));
+}
+
+// Ortalama
+function ortalama() {
+    let liste = document.getElementById("ortalamaListe").value.split(",").map(Number);
+    let ort = liste.reduce((a,b)=>a+b,0) / liste.length;
+    yaz("Ortalama: " + ort.toFixed(2));
+}
+
+// Ağırlıklı ortalama
+function agirlikli() {
+    let veri = document.getElementById("agirlik").value.split(",");
+    let toplam = 0, agirlikToplam = 0;
+
+    veri.forEach(v=>{
+        let [notu, ag] = v.split(":").map(Number);
+        toplam += notu * ag;
+        agirlikToplam += ag;
+    });
+
+    yaz("Ağırlıklı Ortalama: " + (toplam / agirlikToplam).toFixed(2));
+}
+
+// Harf notu
+function harfNotu() {
+    let p = Number(document.getElementById("puan").value);
+
+    let harf =
+        p >= 90 ? "A" :
+        p >= 80 ? "B" :
+        p >= 70 ? "C" :
+        p >= 60 ? "D" : "F";
+
+    yaz("Harf Notu: " + harf);
+}
+
+// Sonuç yazdırma
+function yaz(metin) {
+    document.getElementById("sonuc").innerHTML = metin;
+}
+</script>
+
+</body>
+</html>
